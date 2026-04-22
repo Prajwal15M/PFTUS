@@ -125,8 +125,9 @@ export default function GovernmentDashboard() {
       const contractAddress = await contract.getAddress();
       
       // Check if contract is accessible and has code
+      let code = '0x';
       try {
-        const code = await provider.getCode(contractAddress);
+        code = await provider.getCode(contractAddress);
         console.log(`🔍 Checking contract at ${contractAddress}`);
         console.log(`📦 Code length: ${code.length} bytes`);
         
